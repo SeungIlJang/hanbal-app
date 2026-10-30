@@ -35,3 +35,19 @@ Next after owner unlock: inspect actual Xcode Accounts UI without changing/remov
 ## Unsigned native QA checkpoint
 
 Initial test attempt failed before execution because the new UI-test target omitted PRODUCT_NAME; xcresult summary confirms0 tests, not a functional failure or pass. Added $(TARGET_NAME) to the QA target only and restarted in a new result bundle /tmp/hanbal-ios-iphone-r1-oct30.xcresult with unsigned build flags. Native build completed, simulator booted; functional test result pending. No legacy credential warning found in this unsigned build checkpoint. Retain initial /tmp/hanbal-ios-iphone-oct30.xcresult/log/summary.
+
+## 2026-10-31 resumed acceptance
+
+Recovered the interrupted iPhone r2 result rather than rerunning blindly: `/tmp/hanbal-ios-iphone-r2-oct30.xcresult` has exactly 3 executed /3 passed /0 failed. Native input, actual shooting/results, bonus consumed across revive, nickname Pilot01 persisted across terminate/relaunch, title/tutorial frames passed. Earlier zero-test setup failure and r1 2/3 are retained. r1 nickname confirmation was `Ok`, not `OK`; r2 selector includes the observed spelling.
+
+Visual inspection of all three r2 PNGs confirmed Korean button text repaired by explicitly applying the bundled font to form controls, but emoji HUD/menu decorations still rendered as missing glyphs. Those captures are rejected for Store use. The iOS transform now replaces only these decorations with bundled-font geometric symbols while preserving semantic labels and game mechanics; original Android/web sources remain unchanged. New iPad native run `/tmp/hanbal-ios-ipad-oct31.xcresult` is in progress; updated iPhone recapture/acceptance remains pending. No replacement test pass inferred from the old run.
+
+Current authentication check: verified current UID501 on-console screen is locked. Hanbal ASC tab redirects to login with authResult=FAILED. Existing API credentials independently authenticate GET app6828740250; app/bundle match and version1.0 PREPARE_FOR_SUBMISSION, no uploaded builds. Owner has been informed that normal Mac unlock + ASC login are needed; do not remove/re-add accounts. Actual Accounts UI comparison still precedes further signing retries per isolated-signing reference.
+
+### Native results recovered/completed
+
+- iPad Pro13 M5 iOS26.3.1: `/tmp/hanbal-ios-ipad-oct31.xcresult` actual3/3 passed, summary retained under ignored release. All3 PNGs inspected. Title/gameplay are accepted at2064×2752 opaque, copied to release/screenshots/ipad; results PNG rejected because two decorative characters still lacked glyphs. Removed those two decorations (no gameplay or layout change).
+- iPhone17Pro final source `/tmp/hanbal-ios-iphone-final-oct31.xcresult` actual3/3 passed, no skipped/failed tests. Final title and result PNGs visually inspected: Korean text and replacement symbols render, no tofu in reviewed result controls. Optional medium-device title/gameplay retained separately; primary required large-display captures are in progress on17ProMax.
+- Interrupted intermediate phone run `/tmp/hanbal-ios-iphone-oct31.xcresult` intentionally cancelled before tests because result-screen visual QA required the final decoration fix. No pass claimed; log retained.
+- Apple screenshot specs checked live2026-10-31: medium Dynamic Island1206×2622 is optional, large Dynamic Island accepts1320×2868 (among other specified sizes); required large FaceID images may be omitted if large DynamicIsland images are supplied. Capture on actual large simulator rather than resize a medium screenshot.
+- Existing app-only App scheme verified via xcodebuild-list. Icon remains1024×1024/no alpha. Policy/support liveURLs return200. API readback confirms stored Korean description471chars/keywords35/supportURL present, screenshotSets empty and builds empty. No signing/export/upload performed this turn.

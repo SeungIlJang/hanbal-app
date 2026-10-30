@@ -38,7 +38,12 @@ html=html.replace("const SPR_CDN='https://seungiljang.github.io/games/assets/han
 html=html.replace("if(stage++===0) img.src=SPR_CDN+name+'.png?v='+SPR_VER; else delete SPR[name];",'delete SPR[name];');
 html=html.replace("if(stage++===0) img.src=SPR_CDN+name+'.png?v='+SPR_VER; else SPR_MISS[name]=1;",'SPR_MISS[name]=1;');
 html=html.replaceAll('system-ui','HanbalSans,system-ui');
+// Simulator/device emoji fonts are not consistently available. Keep the existing
+// semantic labels and use bundled-font geometric HUD symbols instead of tofu.
+for(const [emoji,symbol] of Object.entries({'🪙':'◆','🏆':'★','🎯':'◎','🔒':'◇','❓':'?','✏️':'','❤️':'●','🛡️':'◇','🛡':'◇','🔥':'▲','🎁':'◆','🔫':'','💣':'●','🥇':'1','🥈':'2','🥉':'3','🎬':'▶','✨':'★','⚡':'▲','⚠️':'!','⚠':'!'}))html=html.replaceAll(emoji,symbol);
 html=html.replace('</style>',`\n@font-face{font-family:HanbalSans;src:url('NotoSansKR.ttf') format('truetype');font-weight:100 900;font-display:block}
+button,input,select,textarea{font-family:HanbalSans,'Apple Color Emoji',-apple-system,system-ui,sans-serif}
+html,body{font-family:HanbalSans,'Apple Color Emoji',-apple-system,system-ui,sans-serif}
 #iosServiceLinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;pointer-events:auto;margin:18px 0 8px;font-size:12px}
 #iosServiceLinks a{color:#a8c9e8;padding:10px;text-decoration:underline}
 </style>`);
