@@ -1,10 +1,10 @@
 {
-  "name": "idle-hero",
+  "name": "hanbal-app",
   "version": "1.0.0",
   "private": true,
-  "description": "무럭무럭 용사님 (Idle Hero)",
+  "description": "모두의 한방 (Hanbal) — Capacitor 앱 셸 + OTA 로더",
   "scripts": {
-    "copyweb": "node -e \"const fs=require('fs'),cp=(s,d)=>fs.cpSync(s,d,{recursive:true});fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www/assets',{recursive:true});fs.copyFileSync('../idle-hero/index.html','www/index.html');fs.copyFileSync('../idle-hero/anim-extract.js','www/anim-extract.js');cp('../idle-hero/assets/char','www/assets/char');cp('../idle-hero/assets/mon','www/assets/mon');cp('../idle-hero/assets/Unity_IdleRPG_Complete_Assets/Heroes','www/assets/Unity_IdleRPG_Complete_Assets/Heroes')\"",
+    "copyweb": "node -e \"const fs=require('fs'),s='../games/hanbal.html',d='www/game.html';if(!fs.existsSync(s))throw new Error('원본이 없습니다: '+s);fs.copyFileSync(s,d);console.log(d+' <- '+s+' (오프라인 폴백 갱신)')\"",
     "sync": "npm run copyweb && npx cap sync android"
   },
   "dependencies": {
