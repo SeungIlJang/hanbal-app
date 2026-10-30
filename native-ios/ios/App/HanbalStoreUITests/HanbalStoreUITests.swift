@@ -64,7 +64,7 @@ final class HanbalStoreUITests: XCTestCase {
         XCTAssertTrue(input.waitForExistence(timeout: 5)); input.tap()
         let old = (input.value as? String) ?? ""
         input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count) + "Pilot01")
-        let ok = app.buttons.matching(NSPredicate(format: "label IN %@", ["확인", "OK"])).firstMatch
+        let ok = app.buttons.matching(NSPredicate(format: "label IN %@", ["확인", "OK", "Ok"])).firstMatch
         XCTAssertTrue(ok.waitForExistence(timeout: 3)); ok.tap()
         XCTAssertTrue(app.staticTexts["Pilot01"].waitForExistence(timeout: 5))
         button("부활하기").tap()
