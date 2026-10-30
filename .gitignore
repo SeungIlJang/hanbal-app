@@ -10,3 +10,9 @@ releases/
 *.aab
 *.apk
 *.jks
+
+release/
+ios-web/www/
+native-ios/ios/App/App/public/
+native-ios/ios/App/DerivedData/
+native-ios/ios/App/Pods/

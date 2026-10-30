@@ -1,0 +1,9 @@
+{
+  "appId": "com.moduseries.hanbal",
+  "appName": "모두의 한방",
+  "webDir": "../ios-web/www",
+  "ios": {
+    "includePlugins": [],
+    "scrollEnabled": false
+  }
+}

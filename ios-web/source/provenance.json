@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/SeungIlJang/hanbal-app.git",
+  "commit": "fd14f68",
+  "source": "www/game.html",
+  "liveUrl": "https://seungiljang.github.io/games/hanbal.html",
+  "liveBytesMatched": true,
+  "sha256": "2532a33c586f02b8e3a22c1d438bb51f618066ea735b51d0a25920b44eb82a53"
+}
