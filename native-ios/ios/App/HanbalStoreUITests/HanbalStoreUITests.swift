@@ -14,6 +14,10 @@ final class HanbalStoreUITests: XCTestCase {
     }
     private func shot(_ name: String) {
         let a = XCTAttachment(screenshot: app.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a)
+        if name == "hanbal-gameplay" {
+            let screen = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            screen.name = "hanbal-system-screen"; screen.lifetime = .keepAlways; add(screen)
+        }
     }
     private func begin() {
         app.buttons["시작"].tap()

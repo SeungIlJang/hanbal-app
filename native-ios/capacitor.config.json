@@ -3,7 +3,9 @@
   "appName": "모두의 한방",
   "webDir": "../ios-web/www",
   "ios": {
-    "includePlugins": [],
+    "includePlugins": [
+      "@capacitor-community/admob"
+    ],
     "scrollEnabled": false
   }
 }
