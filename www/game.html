@@ -477,13 +477,16 @@ async function renderLB(){
   el.innerHTML=html;
 }
 // 광고(AdMob 리워드) — 실광고 ON (2026-10-03 프로덕션). ⚠️ 본인 실광고 직접 클릭 금지(계정정지).
+// iOS 는 AdMob 앱이 따로다(모두의 한방 iOS: ca-app-pub-9017259597860535~5099513814 — Info.plist 의 GADApplicationIdentifier 와 같아야 한다).
+// 같은 파일을 안드로이드·iOS 가 함께 받으므로 플랫폼을 보고 실유닛을 고른다.
+const AD_IOS = (function(){ try{ const C=window.Capacitor; return !!(C&&C.getPlatform&&C.getPlatform()==='ios'); }catch(e){ return false; } })();
 const AD_USE_TEST = typeof navigator!=='undefined' && /MSAdsTest/.test(navigator.userAgent); // 테스트 트랙 빌드(capacitor.config appendUserAgent 에 MSAdsTest)면 구글 테스트 광고 → 눌러도 계정 무영향
 const AD_REWARD_TEST='ca-app-pub-3940256099942544/5224354917'; // 구글 공식 테스트 리워드
-const AD_REWARD_REAL='ca-app-pub-9017259597860535/3081347454'; // 모두의 한방 실 리워드 광고단위
+const AD_REWARD_REAL=(AD_IOS?'ca-app-pub-9017259597860535/1017953522':'ca-app-pub-9017259597860535/3081347454'); // 모두의 한방 실 리워드 광고단위
 const AD_BANNER_TEST='ca-app-pub-3940256099942544/6300978111'; // 구글 공식 테스트 배너
-const AD_BANNER_REAL='ca-app-pub-9017259597860535/6637217576'; // 출시 시 실제 배너 광고단위 ID 입력
+const AD_BANNER_REAL=(AD_IOS?'ca-app-pub-9017259597860535/2192093534':'ca-app-pub-9017259597860535/6637217576'); // 출시 시 실제 배너 광고단위 ID 입력
 const AD_INTER_TEST='ca-app-pub-3940256099942544/1033173712';   // 구글 공식 테스트 전면
-const AD_INTER_REAL='ca-app-pub-9017259597860535/5835788710';   // 모두의 한방 실 전면 광고단위
+const AD_INTER_REAL=(AD_IOS?'ca-app-pub-9017259597860535/2331035198':'ca-app-pub-9017259597860535/5835788710');   // 모두의 한방 실 전면 광고단위
 const ADS_ENABLED=true; // 광고 재개 (2026-12-04). 중단 기간이었던 2026-11-03~12-02 AdMob 계정 정지는 끝났다.
 // 끌 일이 생기면 false 하나면 된다 — initAdMob 이 즉시 빠져 admobReady 가 false 로 남고
 // 배너·전면·리워드가 전부 AdMob 을 타지 않는다. 리워드 버튼은 그대로 동작한다
