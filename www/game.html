@@ -533,7 +533,20 @@ async function playAd(onReward){
 let bannerShown=false, bannerCreated=false;
 // 제스처 바(홈 인디케이터) 높이만큼 배너를 띄운다. viewport-fit=cover 필요.
 function safeBottomInset(){ try{ const p=document.createElement('div'); p.style.cssText='position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none'; document.body.appendChild(p); const h=Math.round(p.getBoundingClientRect().height); p.remove(); return h; }catch(e){ return 0; } }
-async function showBanner(){ const C=window.Capacitor; if(!admobReady||!(C&&C.Plugins&&C.Plugins.AdMob)||bannerShown) return; const bannerId=AD_USE_TEST?AD_BANNER_TEST:AD_BANNER_REAL; if(!bannerId) return; bannerShown=true; document.body.classList.add('adbanner'); const _A=C.Plugins.AdMob; const _opt={ adId: bannerId, adSize:'BANNER', position:'BOTTOM_CENTER', margin:safeBottomInset(), isTesting:AD_USE_TEST }; try{ if(bannerCreated){ try{ await _A.resumeBanner(); }catch(_e){ await _A.showBanner(_opt); } } else { await _A.showBanner(_opt); bannerCreated=true; } }catch(e){ bannerShown=false; document.body.classList.remove('adbanner'); } }
+// 배너를 띄워도 되는 화면인지 한 곳에서 판정한다.
+// 이 게임은 화면 아무 데나 탭하면 발사되므로, 플레이 중에 하단 배너가 깔리면
+// 조준하던 탭이 그대로 광고 클릭이 된다 — 무효 트래픽이고 계정 정지로 이어진다.
+// 호출처마다 조건을 챙기는 대신 여기서 막는다. 앞으로 어디서 부르든 안전하다.
+// state 는 start|play|over|clear 네 가지이고 line 351 에서 선언되므로 항상 정의돼 있다.
+function bannerOk(){ return state==='start' || state==='over' || state==='clear'; }
+async function showBanner(){ const C=window.Capacitor; if(!admobReady||!bannerOk()||!(C&&C.Plugins&&C.Plugins.AdMob)||bannerShown) return; const bannerId=AD_USE_TEST?AD_BANNER_TEST:AD_BANNER_REAL; if(!bannerId) return; bannerShown=true; document.body.classList.add('adbanner'); const _A=C.Plugins.AdMob; const _opt={ adId: bannerId, adSize:'BANNER', position:'BOTTOM_CENTER', margin:safeBottomInset(), isTesting:AD_USE_TEST };
+  try{
+    if(bannerCreated){ try{ await _A.resumeBanner(); }catch(_e){ await _A.showBanner(_opt); } } else { await _A.showBanner(_opt); bannerCreated=true; }
+    // 진입 가드만으로는 부족하다 — 플러그인 호출을 기다리는 사이에 플레이가 시작될 수 있다
+    // (결과화면이 뜨자마자 '다음 스테이지'를 빠르게 누르는 경우). 그때는 즉시 되돌린다.
+    if(!bannerOk()){ bannerShown=false; document.body.classList.remove('adbanner'); try{ await _A.hideBanner(); }catch(_e2){} }
+  }catch(e){ bannerShown=false; document.body.classList.remove('adbanner'); }
+}
 async function hideBanner(){ const C=window.Capacitor; if(!admobReady||!(C&&C.Plugins&&C.Plugins.AdMob)||!bannerShown) return; bannerShown=false; document.body.classList.remove('adbanner'); try{ await C.Plugins.AdMob.hideBanner(); }catch(e){} }
 // 전면광고 — 결과화면에서만, 최소 간격을 두고 띄운다.
 // 전에는 결과화면 3번마다 무조건이었다. 클리어와 게임오버가 같은 카운터를 쓰는데
