@@ -216,6 +216,12 @@
   #devErr{color:#ff6a6a;font-size:11.5px;min-height:17px;margin-top:10px;text-align:center}
   /* 튜토리얼 */
   #tutorial{background:rgba(6,8,18,.88);backdrop-filter:blur(3px)}
+  /* .scroll 을 붙여 배너 패딩(body.adbanner .scroll)을 받게 한다. 튜토리얼은 시작화면의
+     배너가 떠 있는 채로 열리는데, 전에는 이 화면만 보호 장치가 없어 문구가 길어지면
+     '다음' 버튼이 배너 밑으로 깔릴 수 있었다(네이티브 배너라 눌리면 광고가 눌린다).
+     다만 .scroll 은 justify-content 를 flex-start 로 덮으므로, 결과 화면과 같은
+     auto 여백 보정을 줘서 내용이 짧을 때는 지금처럼 세로 가운데를 유지한다. */
+  #tutorial::before,#tutorial::after{content:'';display:block;margin-top:auto}
   .tut{width:min(88vw,360px);background:rgba(16,22,40,.96);border:1px solid #2b3350;border-radius:16px;padding:20px 18px;pointer-events:auto}
   .tutstep{font-size:11px;color:#ff9a3c;font-weight:800;letter-spacing:1px}
   .tuth{font-size:21px;font-weight:800;margin:6px 0 10px;color:#fff}
@@ -253,7 +259,7 @@
   <button class="btn2" id="howBtn">❓ 조작법 다시 보기</button>
 </div>
 
-<div id="tutorial" class="center hidden">
+<div id="tutorial" class="center scroll hidden">
   <div class="tut">
     <div class="tutstep" id="tutStep">STEP 1 / 3</div>
     <div class="tuth" id="tutHead"></div>
