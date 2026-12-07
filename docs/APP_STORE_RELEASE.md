@@ -79,3 +79,14 @@ Owner asked for ads on the released iOS app and a resubmission. Store build 1.0 
 - `HanbalStoreUITests` still expects the ad-free labels (`부활하기`, `점수 2배 받기`) and asserts there is no `광고 보고` button; it was not updated or rerun.
 - Release archive `release/hanbal-ios-appstore-20261206/Hanbal-1.1-2.xcarchive` (team QNURT5NDS4) succeeded with real units and `AD_USE_TEST=false`; a copy is in `~/Library/Developer/Xcode/Archives/2026-12-06/` for Organizer. `xcodebuild -exportArchive` with the API key failed: `Cloud signing permission error` / no "iOS Distribution" certificate (the key has the Developer role, and the dedicated distribution identity sits in the locked automation keychain, which was not unlocked).
 - Still to do before review: upload the build, create App Store version 1.1, remove the "광고 … 없습니다" sentence from the description and the "no advertising SDK" statement from the review notes, replace the "no data collected" App Privacy answers, update https://seungiljang.github.io/privacy/hanbal-ios.html, link the App Store listing in AdMob.
+
+## 2026-12-06 version 1.1 (2) uploaded and submitted
+
+- Build 2 uploaded through Xcode Organizer (warnings only: iOS 26.2 SDK, missing dSYMs for the two Google frameworks). App Store version 1.1 created; description, What's New and review notes now disclose AdMob ads; App Privacy replaced with the Gallog 1.1 answers (coarse location, device ID, product interaction, advertising data: third-party advertising + analytics, linked, tracking; crash, performance, other diagnostics: analytics, not linked). Privacy/support pages updated in the privacy repo (b5eef25).
+- Submitted 09:02; came back as **잘못된 바이너리 (Invalid Binary)** with no message.
+
+## 2026-12-08 Invalid Binary fixed; 1.1 (3) resubmitted
+
+- Cause (same as Gallog 1.1, see that repo's notes): app `PrivacyInfo.xcprivacy` had `NSPrivacyTracking = true` with an empty `NSPrivacyTrackingDomains`.
+- 1.1 (3): `NSPrivacyTracking` set to false, as in Google's own SDK manifest; nothing else changed. Archive `release/hanbal-ios-appstore-20261208/Hanbal-1.1-3.xcarchive`, uploaded through Organizer.
+- Build 3 selected for 1.1, review notes header updated, resubmitted 01:30. Readback: **1.1 (3) 심사 대기 중**. Not yet approved.
