@@ -28,7 +28,9 @@ swap("const AD_BANNER_TEST='ca-app-pub-3940256099942544/6300978111';","const AD_
 swap("const AD_INTER_TEST='ca-app-pub-3940256099942544/1033173712';","const AD_INTER_TEST='ca-app-pub-3940256099942544/4411468910';");
 // iOS 플러그인은 배너를 이미 안전 영역 위에 붙이므로, 원본의 홈 인디케이터 여백을 더하면 배너가 그만큼 떠 버린다.
 swap("position:'BOTTOM_CENTER', margin:safeBottomInset(),","position:'BOTTOM_CENTER', margin:0,");
-swap("await C.Plugins.AdMob.initialize({initializeForTesting:AD_USE_TEST});","try{ const ts=await C.Plugins.AdMob.trackingAuthorizationStatus(); if(ts&&ts.status==='notDetermined') await C.Plugins.AdMob.requestTrackingAuthorization(); }catch(e){} await C.Plugins.AdMob.initialize({initializeForTesting:AD_USE_TEST});");
+swap("await C.Plugins.AdMob.initialize({initializeForTesting:AD_USE_TEST});",// 앱이 아직 활성 상태가 아닐 때 요청하면 iOS 는 창을 띄우지 않고 '미결정'으로 바로 돌려준다(App Review 2.1 반려 사유).
+// 화면이 보인 뒤 1초 기다렸다 묻고, 여전히 '미결정'이면 다시 묻는다. 광고 초기화는 답을 받은 뒤에만 한다.
+"try{ for(let i=0;i<8;i++){ const ts=await C.Plugins.AdMob.trackingAuthorizationStatus(); if(!ts||ts.status!=='notDetermined') break; if(document.visibilityState!=='visible') await new Promise(r=>document.addEventListener('visibilitychange',r,{once:true})); await new Promise(r=>setTimeout(r,1000)); await C.Plugins.AdMob.requestTrackingAuthorization(); } }catch(e){} await C.Plugins.AdMob.initialize({initializeForTesting:AD_USE_TEST});");
 // 전면광고는 3판마다지만 판이 짧으면 너무 잦다. 최소 60초 간격을 둔다(안드로이드 v2.5 와 같은 취지).
 swap("async function showInterstitial(){ const C=window.Capacitor;","let lastInterTs=0;\nasync function showInterstitial(){ const _now=Date.now(); if(_now-lastInterTs<60000) return; lastInterTs=_now; const C=window.Capacitor;");
 range('<div id="dev">','<script>\nconst cv','');
