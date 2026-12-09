@@ -104,4 +104,10 @@ Owner asked for ads on the released iOS app and a resubmission. Store build 1.0 
 - Not reproduced on the simulator (iPhone 17 Pro, iOS 26.3): build 3 code showed the prompt on a fresh install. Likely cause (unconfirmed): the request ran at page load, before the app was active, so iOS returned "notDetermined" without showing the prompt.
 - Change (`scripts/build-ios-web.mjs`): wait until the page is visible, wait 1 s, request, and ask again (up to 8 times) while the status is still "notDetermined". AdMob initializes only after an answer.
 - Build 4 archived (`release/hanbal-ios-appstore-20261209/Hanbal-1.1-4.xcarchive`), uploaded by hand from Xcode Organizer, "Ready to Submit" in TestFlight.
-- Pending: physical-device screen recording, switch version 1.1 to build 4, reply to App Review with the recording, resubmit.
+- Prompt confirmed on a physical iPhone 14 (development install of the build 4 code, Google test ads) and screen-recorded.
+
+## 2026-12-10 1.1 (4) resubmitted
+
+- Version 1.1 build switched 3 → 4. Reply sent in the submission's App Review messages (2026-12-09 21:01) with the recording `ScreenRecording_12-09-2026 20-20-45_1.mp4` attached.
+- Review notes updated: header now says build 4, and the tracking section describes the timing fix and points to the recording in the messages. The recording itself is not attached to the review notes.
+- "Update review" → "Resubmit to App Review" on submission 06c91ff2-037c-4a03-a679-f3746bde7279 → "Waiting for Review".
