@@ -97,3 +97,11 @@ Owner asked for ads on the released iOS app and a resubmission. Store build 1.0 
 - Fix (App Store Connect → App Information → Age Rating → Edit): Advertising = Yes. The newly added questions "Location sharing" and "Dating and relationships" were unanswered and set to No. Calculated rating unchanged (13+).
 - No new build. On the version page, "Update review" moved the item to "Ready for review", then "Resubmit to App Review" on submission 06c91ff2-037c-4a03-a679-f3746bde7279 → "Waiting for Review".
 - Any other app that adds ads needs the same Age Rating answer before submission.
+
+## 2026-12-09 Guideline 2.1 (ATT prompt not found); 1.1 (4) uploaded
+
+- Rejection (human review, iPhone 17 Pro Max / iPad Air 11-inch M3, iOS/iPadOS 27.2.1): the reviewer could not find the App Tracking Transparency prompt. Apple asks for a physical-device screen recording (fresh install → prompt → following flow) in the reply and in the review notes.
+- Not reproduced on the simulator (iPhone 17 Pro, iOS 26.3): build 3 code showed the prompt on a fresh install. Likely cause (unconfirmed): the request ran at page load, before the app was active, so iOS returned "notDetermined" without showing the prompt.
+- Change (`scripts/build-ios-web.mjs`): wait until the page is visible, wait 1 s, request, and ask again (up to 8 times) while the status is still "notDetermined". AdMob initializes only after an answer.
+- Build 4 archived (`release/hanbal-ios-appstore-20261209/Hanbal-1.1-4.xcarchive`), uploaded by hand from Xcode Organizer, "Ready to Submit" in TestFlight.
+- Pending: physical-device screen recording, switch version 1.1 to build 4, reply to App Review with the recording, resubmit.
