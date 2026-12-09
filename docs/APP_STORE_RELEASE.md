@@ -90,3 +90,10 @@ Owner asked for ads on the released iOS app and a resubmission. Store build 1.0 
 - Cause (same as Gallog 1.1, see that repo's notes): app `PrivacyInfo.xcprivacy` had `NSPrivacyTracking = true` with an empty `NSPrivacyTrackingDomains`.
 - 1.1 (3): `NSPrivacyTracking` set to false, as in Google's own SDK manifest; nothing else changed. Archive `release/hanbal-ios-appstore-20261208/Hanbal-1.1-3.xcarchive`, uploaded through Organizer.
 - Build 3 selected for 1.1, review notes header updated, resubmitted 01:30. Readback: **1.1 (3) 심사 대기 중**. Not yet approved.
+
+## 2026-12-09 Age rating "Advertising" set to Yes; 1.1 (3) resubmitted
+
+- Rejection (automated, guideline 2.3.6): the build contains advertising but the Age Rating "Advertising" descriptor was "No".
+- Fix (App Store Connect → App Information → Age Rating → Edit): Advertising = Yes. The newly added questions "Location sharing" and "Dating and relationships" were unanswered and set to No. Calculated rating unchanged (13+).
+- No new build. On the version page, "Update review" moved the item to "Ready for review", then "Resubmit to App Review" on submission 06c91ff2-037c-4a03-a679-f3746bde7279 → "Waiting for Review".
+- Any other app that adds ads needs the same Age Rating answer before submission.
