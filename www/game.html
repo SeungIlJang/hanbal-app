@@ -401,12 +401,16 @@ function checkDaily(){ dailyBonus = localStorage.getItem('hanbal_daily')!==today
 function consumeDaily(){ if(dailyBonus){ try{ localStorage.setItem('hanbal_daily',todayKey()); }catch(e){} } }
 checkDaily();
 
-// ---- 무기수집 (탄속·판정·점수가 다른 총, 최다 처치로 언락) ----
+// ---- 무기수집 (탄속·판정·점수가 다른 총) ----
+// 해금 기준은 여기 없다 — GUN_STAGE 하나뿐이다(아래 '스테이지' 구역).
+// 전에는 이 배열에도 unlock:0/12/24/40 이 있었는데 아무 데서도 읽히지 않으면서
+// GUN_STAGE(0/5/12/20)와 값까지 달랐다. 여기만 보고 단계를 읽으면 틀린다.
+// 읽는 쪽은 gunUnlocked() 와 클리어 화면의 해금 표시 둘뿐이고, 둘 다 GUN_STAGE 를 쓴다.
 const GUNS=[
-  {id:'revolver',name:'리볼버',  icon:'🔫',speedMul:1.0,rMul:1.0, bonus:0,unlock:0, col:'#fff2a0',desc:'기본·균형'},
-  {id:'sniper',  name:'스나이퍼',icon:'🎯',speedMul:1.7,rMul:0.72,bonus:0,unlock:12,col:'#8fd0ff',desc:'초고속·판정좁음'},
-  {id:'cannon',  name:'캐논',    icon:'💣',speedMul:0.6,rMul:1.6, bonus:1,unlock:24,col:'#ff9a4a',desc:'느림·큰탄·+1점'},
-  {id:'railgun', name:'레일건',  icon:'⚡',speedMul:2.6,rMul:0.9, bonus:0,unlock:40,col:'#c9a3ff',desc:'거의 즉발'},
+  {id:'revolver',name:'리볼버',  icon:'🔫',speedMul:1.0,rMul:1.0, bonus:0,col:'#fff2a0',desc:'기본·균형'},
+  {id:'sniper',  name:'스나이퍼',icon:'🎯',speedMul:1.7,rMul:0.72,bonus:0,col:'#8fd0ff',desc:'초고속·판정좁음'},
+  {id:'cannon',  name:'캐논',    icon:'💣',speedMul:0.6,rMul:1.6, bonus:1,col:'#ff9a4a',desc:'느림·큰탄·+1점'},
+  {id:'railgun', name:'레일건',  icon:'⚡',speedMul:2.6,rMul:0.9, bonus:0,col:'#c9a3ff',desc:'거의 즉발'},
 ];
 let selGun = Math.max(0, Math.min(GUNS.length-1, +(localStorage.getItem('hanbal_gun')||0)));
 let reviveCount=0, doubledRun=false, adPlaying=false;
@@ -716,7 +720,9 @@ const STAGES=[
   {ch:3,w:10,kinds:['gate','slot'],pats:['snap'],sr:19,gH:38,gSpd:2,gRng:66,sH:20,sSpin:2.4,tr:15,n:2,tSpd:1.8,tRng:61,boss:0,pf:5},
   {ch:3,w:12,kinds:['solid','gate','slot'],pats:['sine','ease','center','snap'],sr:30,spd:4,rng:64,gH:22,gSpd:2,gRng:130,sH:15,sSpin:2.8,tr:14,n:2,tSpd:3.4,tRng:115,boss:1,pf:6},];
 const CHAPTERS=[{n:1,name:'심해',from:1,to:8},{n:2,name:'보랏빛',from:9,to:16},{n:3,name:'용암',from:17,to:24}];
-const GUN_STAGE={1:0, 2:5, 3:12, 4:20};           // 무기 해금 스테이지
+// 무기 해금 스테이지 — GUNS 순서대로 1-based. 해금 기준은 이 상수 하나뿐이다.
+// 바꾸면 '자세한 조작법' GUIDE 의 무기 장(5/12/20단계) 문구도 같이 고칠 것.
+const GUN_STAGE={1:0, 2:5, 3:12, 4:20};
 let curStage=1, waveNo=0, ST=STAGES[0];
 let stPerfect=0, stDamaged=false;                  // ★★ 노데미지 / ★★★ 정밀 판정용
 let prog={};                                       // {스테이지: 별수}
