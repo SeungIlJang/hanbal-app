@@ -256,7 +256,7 @@
     <div id="shop" class="shop"></div>
   </div>
   <button class="btn" id="startBtn">▶ 이어하기</button>
-  <button class="btn2" id="howBtn">❓ 조작법 다시 보기</button>
+  <button class="btn2" id="howBtn">❓ 자세한 조작법</button>
 </div>
 
 <div id="tutorial" class="center scroll hidden">
@@ -319,7 +319,7 @@
 <script>
 const cv=document.getElementById('game'), ctx=cv.getContext('2d');
 // 버전 표기는 한 곳에서만 — 시작화면/좌하단이 어긋나지 않게
-const VER='v2.5 · 전면광고 간격 조정';
+const VER='v2.6 · 자세한 조작법 8장 추가';
 { const a=document.getElementById('verTop'), b=document.getElementById('verBot');
   if(a) a.textContent=VER; if(b) b.textContent=VER; }
 let W=0,H=0,DPR=1,safeTop=0,prevW=0;
@@ -638,25 +638,42 @@ function showTab(which){
 const TUT=[
   {h:'화면을 탭하면 발사', d:'총은 오른쪽에 고정되어 있고, 탭할 때마다 <b>한 발</b>씩 왼쪽으로 날아갑니다.<br>앞선 총알이 사라져야 다음 발을 쏠 수 있어요.'},
   {h:'구조물의 틈을 노리세요', d:'가운데 <b style="color:#ff8048">주황 구조물</b>이 위아래로 움직이며 총알을 막습니다.<br>막히면 <b style="color:#ff5a6e">BLOCKED</b> — 목숨이 하나 줄어요.<br>총알이 <b>도착할 때</b>를 예측해서 쏘는 게 핵심입니다.'},
-  {h:'스치면 PERFECT · 점수 2배', d:'구조물 주변의 <b style="color:#ffd34d">금색 띠</b>가 PERFECT 구간입니다.<br>조준선이 금색 띠에 걸칠 때 통과하면 <b style="color:#ffd34d">PERFECT</b>!<br>점수가 더 오르고 <b>콤보가 2단계</b> 올라갑니다.<br>콤보를 쌓으면 <b style="color:#ff9a3c">배율</b>이 붙고, 11콤보에 <b style="color:#ffd34d">FEVER</b>!'},
+  {h:'스치면 PERFECT · 점수 2배', d:'구조물 주변의 <b style="color:#ffd34d">금색 띠</b>가 PERFECT 구간입니다.<br>조준선이 금색 띠에 걸칠 때 통과하면 <b style="color:#ffd34d">PERFECT</b>!<br>점수가 더 오르고 <b>콤보가 2단계</b> 올라갑니다.<br>콤보를 쌓으면 <b style="color:#ff9a3c">배율</b>이 붙고, 11콤보에 <b style="color:#ffd34d">FEVER</b>!<br><br>더 자세한 건 시작 화면의 <b>❓ 자세한 조작법</b>에 있어요.'},
 ];
-let tutIdx=0, tutFromTitle=false;
+// 상세 가이드 — 시작 화면의 '자세한 조작법'에서만 연다.
+// 첫 플레이에는 TUT(3장)만 보여준다. 처음부터 8장을 읽히면 시작도 하기 전에 지친다.
+// 수치는 전부 위 상수에서 가져온 실제 값이다(grazeW·comboMul·GUN_STAGE·UPGRADES·addGold).
+// 숫자를 바꾸면 여기 문구도 같이 고칠 것.
+const GUIDE=[
+  {h:'기본 — 탭하면 한 발', d:'총은 오른쪽에 고정되어 있습니다. 화면 아무 데나 탭하면 총알이 왼쪽으로 날아가요.<br><b>앞선 총알이 사라져야 다음 발</b>을 쏠 수 있습니다. 연사가 없으니 한 발 한 발이 전부입니다.'},
+  {h:'구조물 3종', d:'가운데 <b style="color:#ff8048">주황 구조물</b>이 길을 막습니다.<br><br><b>통짜</b> — 위아래로 움직여요. 비는 쪽으로 보냅니다.<br><b>가운데 구멍</b> — 구멍이 돌아갑니다. 구멍이 조준선에 올 때.<br><b>통로 하나</b> — 벽이 움직여요. 통로가 조준선에 올 때.'},
+  {h:'핵심 — 도착할 때를 노린다', d:'쏘는 순간이 아니라 <b>총알이 구조물에 닿는 순간</b>의 틈 위치를 맞춰야 합니다.<br>구조물이 빠를수록, 총이 느릴수록 더 많이 앞서 읽어야 해요.<br><br>막히면 <b style="color:#ff5a6e">BLOCKED</b>, 빗나가면 <b style="color:#ff5a6e">MISS</b> — 둘 다 목숨이 하나 줄어듭니다.'},
+  {h:'PERFECT — 스쳐 지나가기', d:'구조물 주변 <b style="color:#ffd34d">금색 띠</b>가 PERFECT 구간, 기본 폭 <b>16px</b>입니다.<br>거기에 걸쳐 통과하면 점수 <b>+1</b>, 콤보가 <b>2단계</b> 오릅니다(보통은 1단계).<br>강화 <b style="color:#ffd34d">✨ 그레이즈 폭</b>으로 최대 <b>28px</b>까지 넓힐 수 있어요.'},
+  {h:'콤보와 FEVER', d:'맞힐 때마다 콤보가 쌓이고 점수에 배율이 붙습니다.<br><br><b>2콤보 ×1.2 · 5콤보 ×1.5 · 8콤보 ×2</b><br><b style="color:#ffd34d">11콤보 → FEVER ×3</b> (4초, 맞힐 때마다 갱신)<br><br>막히거나 빗나가면 콤보는 0. 강화 <b style="color:#ff9a3c">🔥 콤보 유지</b>가 있으면 절반만 깎입니다.'},
+  {h:'목숨 · 보호막 · 별', d:'목숨 <b>3개</b>로 시작합니다(강화로 최대 +3).<br><b style="color:#9fe8c8">🛡️ 보호막</b>은 막힘 1회를 목숨 대신 받고 <b>콤보까지 지켜줍니다</b>.<br><br>별은 <b style="color:#ffd34d">★</b> 클리어 · <b style="color:#ffd34d">★★</b> 목숨 한 번도 안 잃기 · <b style="color:#ffd34d">★★★</b> 스테이지별 PERFECT 목표.<br>한 번 얻은 별은 다시 해도 줄지 않아요.'},
+  {h:'무기 4종', d:'<b>🔫 리볼버</b> — 기본·균형<br><b style="color:#8fd0ff">🎯 스나이퍼</b> — 5단계. 1.7배 빠르지만 탄이 작아 판정이 좁아요<br><b style="color:#ff9a4a">💣 캐논</b> — 12단계. 느린 대신 탄이 커서 판정이 넓고 <b>점수 +1</b><br><b style="color:#c9a3ff">⚡ 레일건</b> — 20단계. 거의 즉발이라 예측이 거의 필요 없습니다<br><br>빠를수록 예측은 쉬워지고, 탄이 작을수록 틈을 더 정확히 맞춰야 합니다.'},
+  {h:'골드와 강화', d:'골드는 <b>명중 +2 · PERFECT +5 · 보스 +15</b>.<br><b style="color:#2ec26a">오늘 첫 판은 2배</b>입니다.<br><br>강화 5종 — <b>❤️ 여분 목숨 · ✨ 그레이즈 폭 · 🛡️ 보호막 · 🪙 골드 획득 · 🔥 콤보 유지</b><br>막히는 스테이지가 있으면 붙잡고 있기보다 강화를 올리고 다시 오는 게 빠릅니다.'},
+];
+let tutIdx=0, tutFromTitle=false, tutPages=TUT;
 function showTutorial(fromTitle){
-  tutFromTitle=!!fromTitle; tutIdx=0; renderTut();   // 버튼 문구가 tutFromTitle을 쓰므로 먼저 세팅
+  tutFromTitle=!!fromTitle;
+  tutPages = tutFromTitle ? GUIDE : TUT;            // 첫 플레이는 짧게, 다시 보기는 자세히
+  tutIdx=0; renderTut();                            // 버튼 문구가 tutFromTitle을 쓰므로 먼저 세팅
   document.getElementById('tutorial').classList.remove('hidden');
   document.getElementById('tutorial').classList.add('on');
+  document.getElementById('tutorial').scrollTop=0;  // 긴 가이드에서 이전 장의 스크롤이 남지 않게
 }
 function renderTut(){
-  const t=TUT[tutIdx];
-  document.getElementById('tutStep').textContent='STEP '+(tutIdx+1)+' / '+TUT.length;
+  const t=tutPages[tutIdx];
+  document.getElementById('tutStep').textContent='STEP '+(tutIdx+1)+' / '+tutPages.length;
   document.getElementById('tutHead').textContent=t.h;
   document.getElementById('tutBody').innerHTML=t.d;
-  document.getElementById('tutNext').textContent = tutIdx===TUT.length-1 ? (tutFromTitle?'닫기':'시작하기') : '다음';
+  document.getElementById('tutNext').textContent = tutIdx===tutPages.length-1 ? (tutFromTitle?'닫기':'시작하기') : '다음';
   const dots=document.getElementById('tutDots'); dots.innerHTML='';
-  TUT.forEach((_,i)=>{ const d=document.createElement('div'); d.className='dot'+(i===tutIdx?' on':''); dots.appendChild(d); });
+  tutPages.forEach((_,i)=>{ const d=document.createElement('div'); d.className='dot'+(i===tutIdx?' on':''); dots.appendChild(d); });
 }
 function tutNext(){
-  if(tutIdx<TUT.length-1){ tutIdx++; renderTut(); return; }
+  if(tutIdx<tutPages.length-1){ tutIdx++; renderTut(); document.getElementById('tutorial').scrollTop=0; return; }
   try{ localStorage.setItem('hanbal_tut','1'); }catch(e){}
   document.getElementById('tutorial').classList.add('hidden');
   document.getElementById('tutorial').classList.remove('on');
